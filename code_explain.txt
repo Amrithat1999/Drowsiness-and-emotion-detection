@@ -1,0 +1,69 @@
+#eye_preprocess.py
+
+This Python code seems to be performing several tasks related to creating a dataset for machine learning 
+purposes, likely for eye state detection (open or closed eyes).
+
+Here's a breakdown of the code:
+
+Libraries Imported
+matplotlib.pyplot as plt: Library for creating visualizations in Python.
+numpy as np: Library for numerical operations in Python.
+os: Module for interacting with the operating system, used for file handling.
+six.moves import cPickle as pickle: The cPickle module is used for serializing and deserializing Python objects. 
+It's used here for saving and loading data.
+cv2: Module from OpenCV, used for computer vision tasks.
+Directories Defined
+openDirs and closeDirs: Lists containing directories where images of open and closed eyes are stored.
+Functions Defined
+generate_dataset(type, dirData):
+
+Takes a type (1 for open eyes, 0 for closed eyes) and a list of directories.
+Reads images from the specified directories, converts them to grayscale, and stores them in a dataset array.
+Returns the dataset and corresponding labels (1 for open eyes, 0 for closed eyes).
+save_train_and_test_set(dataset, labels, ratio, pickle_file):
+
+Splits the dataset and labels based on a given ratio (80% for training, 20% for testing).
+Saves the training and testing datasets along with their labels into pickle files.
+Prints the size of the compressed pickle file.
+Main Section
+Calls generate_dataset function for open and closed eyes directories, creating respective datasets and labels.
+Sets the splitting ratio to 0.8 (80% training, 20% testing).
+Defines pickle file names for open and closed eye datasets.
+Calls save_train_and_test_set function to save the datasets and labels as pickle files.
+Summary
+Overall, this code prepares a dataset for training a machine learning model to detect eye states (open or closed) 
+using images from specified directories. It generates the dataset, splits it into training and testing sets, and 
+saves them as pickle files for future use in machine learning algorithms.
+
+#############
+# Convert to grayscale image
+    im = np.dot(np.array(im, dtype='float32'), [[0.2989], [0.5870], [0.1140]]) / 255
+    dataset[i, :, :, :] = im[:, :, :]
+    i += 1
+############
+This is the above code explaination.
+############
+Conversion to Grayscale:
+
+im likely represents an image read using OpenCV (cv2.imread).
+The code aims to convert the RGB image to grayscale using a weighted sum of the RGB channels.
+It uses a weighted average to convert RGB values to a single grayscale value per pixel.
+The formula used for conversion is based on the luminosity method: Y = 0.2989 * R + 0.5870 * G + 0.1140 * B.
+Conversion Calculation:
+
+np.array(im, dtype='float32') converts the image im into a NumPy array of type float32.
+This array is multiplied element-wise by a matrix [[0.2989], [0.5870], [0.1140]], which represents the weights for 
+the RGB channels.
+The result is divided by 255 to normalize the values to the range [0, 1], typical for grayscale images.
+Storing the Converted Image in the Dataset:
+
+The resulting grayscale image (im) is stored in the dataset array at index i.
+dataset[i, :, :, :] = im[:, :, :] copies the grayscale image im into the dataset at the specified index i along the 
+first dimension.
+i += 1 increments the index to store the next image in the dataset.
+This section of code is crucial for preprocessing the images before they are added to the dataset. By converting 
+the images to grayscale, the algorithm reduces the input dimensionality, which can often improve the efficiency 
+of machine learning models while preserving essential information for the task at hand (in this case, eye state 
+detection).
+
+
